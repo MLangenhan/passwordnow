@@ -58,6 +58,8 @@ QtObject {
         readonly property int lock: 460
         // cubic-bezier(0.2, 0.7, 0.2, 1) in the format of Easing.BezierSpline.
         readonly property var easeOut: [0.2, 0.7, 0.2, 1, 1, 1]
+        // cubic-bezier(0.7, 0, 0.2, 1): slow start, fast middle, soft end. Used for locking.
+        readonly property var easeInOut: [0.7, 0, 0.2, 1, 1, 1]
     }
 
     readonly property Colors colors: Colors {}

@@ -11,6 +11,8 @@ Item {
 
     // Key of the page that is shown right now, e.g. "start".
     property string currentPage: "start"
+    // The lock button, so others can find out where it is (for the lock animation).
+    property alias lockButton: lockDockButton
 
     signal pageRequested(string page)
     signal lockRequested()
@@ -81,6 +83,8 @@ Item {
         }
 
         DockButton {
+            id: lockDockButton
+
             text: qsTr("Lock")
             iconPath: Icons.lock
             onClicked: root.lockRequested()

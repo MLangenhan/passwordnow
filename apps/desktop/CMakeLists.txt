@@ -28,6 +28,7 @@ qt_add_qml_module(pwn_desktop
         qml/DockButton.qml
         qml/Dock.qml
         qml/AppShell.qml
+        qml/PagePlaceholder.qml
         qml/LockScreen.qml)
 
 # Fonts are compiled into the executable and available under ":/fonts/...".
