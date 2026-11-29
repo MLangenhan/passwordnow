@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+﻿# SPDX-License-Identifier: AGPL-3.0-or-later
 
 find_package(Qt6 6.8 REQUIRED COMPONENTS Quick QuickControls2)
 qt_standard_project_setup(REQUIRES 6.8)
@@ -7,11 +7,30 @@ qt_add_executable(pwn_desktop
     WIN32 MACOSX_BUNDLE
     src/main.cpp)
 
+# Theme.qml is a singleton: there is exactly one Theme, available everywhere.
+set_source_files_properties(qml/Theme.qml
+    PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+
 qt_add_qml_module(pwn_desktop
     URI PasswordNow
     VERSION 1.0
     QML_FILES
-        qml/Main.qml)
+        qml/Main.qml
+        qml/Theme.qml
+        qml/LockScreen.qml)
+
+# Fonts are compiled into the executable and available under ":/fonts/...".
+qt_add_resources(pwn_desktop "fonts"
+    PREFIX "/fonts"
+    BASE "fonts"
+    FILES
+        fonts/Geist-Light.ttf
+        fonts/Geist-Regular.ttf
+        fonts/Geist-Medium.ttf
+        fonts/Geist-SemiBold.ttf
+        fonts/Geist-Bold.ttf
+        fonts/GeistMono-Regular.ttf
+        fonts/GeistMono-Medium.ttf)
 
 target_link_libraries(pwn_desktop PRIVATE
     Qt6::Quick
