@@ -12,6 +12,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(PWN_BUILD_TESTS "Build the C++ unit tests" ON)
+option(PWN_BUILD_DESKTOP "Build the Qt desktop app (needs Qt 6.8 or newer)" ON)
 
 # Strict compiler warnings for our own targets. Every warning is an error.
 function(pwn_set_warnings target)
@@ -41,3 +42,7 @@ if(PWN_BUILD_TESTS)
 endif()
 
 add_subdirectory(native/pwn-platform)
+
+if(PWN_BUILD_DESKTOP)
+    add_subdirectory(apps/desktop)
+endif()
