@@ -26,13 +26,12 @@ ApplicationWindow {
         onUnlockRequested: window.locked = false
     }
 
-    Text {
-        anchors.centerIn: parent
+    AppShell {
+        anchors.fill: parent
         visible: !window.locked
-        text: qsTr("Unlocked. The vault follows in the next step.")
-        textFormat: Text.PlainText
-        color: Theme.colors.textMuted
-        font.family: Theme.fonts.ui
-        font.pixelSize: 15
+        onLockRequested: {
+            window.locked = true
+            lockScreen.focusPassword()
+        }
     }
 }

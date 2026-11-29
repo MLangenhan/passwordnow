@@ -56,24 +56,7 @@ Item {
         width: 340
         spacing: 18
 
-        Row {
-            Text {
-                text: "PasswordNow"
-                textFormat: Text.PlainText
-                color: Theme.colors.textPrimary
-                font.family: Theme.fonts.ui
-                font.pixelSize: 16
-                font.weight: Font.Bold
-            }
-            Text {
-                text: "_"
-                textFormat: Text.PlainText
-                color: Theme.colors.accent
-                font.family: Theme.fonts.ui
-                font.pixelSize: 16
-                font.weight: Font.Bold
-            }
-        }
+        Wordmark {}
 
         Text {
             text: qsTr("Vault locked")
@@ -121,36 +104,13 @@ Item {
             transform: Translate { id: shakeOffset }
         }
 
-        Button {
-            id: unlockButton
-
+        AccentButton {
             text: qsTr("Unlock")
+            implicitHeight: 42
             leftPadding: 22
             rightPadding: 22
+            fontSize: 14
             onClicked: root.submit()
-
-            contentItem: Text {
-                text: unlockButton.text
-                textFormat: Text.PlainText
-                color: Theme.colors.textOnAccent
-                font.family: Theme.fonts.ui
-                font.pixelSize: 14
-                font.weight: Font.DemiBold
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-            }
-
-            background: Rectangle {
-                implicitHeight: 42
-                radius: height / 2
-                color: unlockButton.down ? Theme.colors.accentPressed
-                     : unlockButton.hovered ? Theme.colors.accentHover
-                     : Theme.colors.accent
-
-                Behavior on color {
-                    ColorAnimation { duration: Theme.motion.quick }
-                }
-            }
         }
     }
 

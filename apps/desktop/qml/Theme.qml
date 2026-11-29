@@ -64,4 +64,12 @@ QtObject {
     readonly property Fonts fonts: Fonts {}
     readonly property Sizes sizes: Sizes {}
     readonly property Motion motion: Motion {}
+    // Colour of the security score: lime from 80, yellow from 60, orange below.
+    function scoreColor(score: int): color {
+        if (score >= 80)
+            return colors.accent
+        if (score >= 60)
+            return colors.caution
+        return colors.warning
+    }
 }

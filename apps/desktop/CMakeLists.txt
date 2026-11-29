@@ -7,8 +7,8 @@ qt_add_executable(pwn_desktop
     WIN32 MACOSX_BUNDLE
     src/main.cpp)
 
-# Theme.qml is a singleton: there is exactly one Theme, available everywhere.
-set_source_files_properties(qml/Theme.qml
+# Singletons: there is exactly one Theme and one Icons, available everywhere.
+set_source_files_properties(qml/Theme.qml qml/Icons.qml
     PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
 qt_add_qml_module(pwn_desktop
@@ -17,6 +17,17 @@ qt_add_qml_module(pwn_desktop
     QML_FILES
         qml/Main.qml
         qml/Theme.qml
+        qml/Icons.qml
+        qml/LineIcon.qml
+        qml/Wordmark.qml
+        qml/AccentButton.qml
+        qml/IconButton.qml
+        qml/KeyHint.qml
+        qml/SecurityIndicator.qml
+        qml/Header.qml
+        qml/DockButton.qml
+        qml/Dock.qml
+        qml/AppShell.qml
         qml/LockScreen.qml)
 
 # Fonts are compiled into the executable and available under ":/fonts/...".
