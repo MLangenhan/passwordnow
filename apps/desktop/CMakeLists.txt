@@ -14,6 +14,9 @@ set_source_files_properties(qml/Theme.qml qml/Icons.qml
 qt_add_qml_module(pwn_desktop
     URI PasswordNow
     VERSION 1.0
+    SOURCES
+        src/entry_list_model.hpp
+        src/entry_list_model.cpp
     QML_FILES
         qml/Main.qml
         qml/Theme.qml
@@ -27,6 +30,11 @@ qt_add_qml_module(pwn_desktop
         qml/Header.qml
         qml/DockButton.qml
         qml/Dock.qml
+        qml/SectionLabel.qml
+        qml/TextButton.qml
+        qml/OutlineButton.qml
+        qml/EntryRow.qml
+        qml/StartPage.qml
         qml/AppShell.qml
         qml/PagePlaceholder.qml
         qml/LockScreen.qml)
@@ -43,6 +51,9 @@ qt_add_resources(pwn_desktop "fonts"
         fonts/Geist-Bold.ttf
         fonts/GeistMono-Regular.ttf
         fonts/GeistMono-Medium.ttf)
+
+# The QML type registration includes our headers, so it has to find them.
+target_include_directories(pwn_desktop PRIVATE src)
 
 target_link_libraries(pwn_desktop PRIVATE
     Qt6::Quick

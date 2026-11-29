@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls
@@ -35,7 +36,10 @@ Item {
             return
         slideDirection = pageOrder.indexOf(page) > pageOrder.indexOf(currentPage) ? 1 : -1
         currentPage = page
-        pageStack.replaceCurrentItem(placeholderPage, { title: pageTitles[page] })
+        if (page === "start")
+            pageStack.replaceCurrentItem(startPage)
+        else
+            pageStack.replaceCurrentItem(placeholderPage, { title: pageTitles[page] })
     }
 
     // Centre of the lock button in the coordinates of `target` (for the lock animation).
@@ -60,6 +64,14 @@ Item {
     }
 
     Component {
+        id: startPage
+
+        StartPage {
+            onAllEntriesRequested: root.showPage("entries")
+        }
+    }
+
+    Component {
         id: placeholderPage
 
         PagePlaceholder {}
@@ -74,7 +86,7 @@ Item {
         anchors.bottomMargin: Theme.sizes.bottomZone
         clip: true
 
-        Component.onCompleted: push(placeholderPage, { title: root.pageTitles.start }, StackView.Immediate)
+        Component.onCompleted: push(startPage, {}, StackView.Immediate)
 
         // New page: slides in from the side it sits on in the dock.
         replaceEnter: Transition {
